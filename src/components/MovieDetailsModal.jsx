@@ -1,30 +1,47 @@
+import { useShowMovie } from "hooks/reactQuery/useMoviesApi";
 import { Modal, Typography } from "neetoui";
 
 const { Header, Body } = Modal;
 
-const MovieDetailsModal = ({ isOpen, onClose }) => (
-  <div className="w-full">
-    <div className="space-y-6">
-      <div className="space-y-8" />
-    </div>
+const MovieDetailsModal = ({ isOpen, onClose, movieId }) => {
+  const { data: movie = {} } = useShowMovie(movieId);
+
+  const {
+    Title,
+    Year,
+    Plot,
+    Poster,
+    Genre,
+    Director,
+    Actors,
+    BoxOffice,
+    Language,
+    Rated,
+    Runtime,
+  } = movie;
+
+  return (
     <Modal isOpen={isOpen} onClose={onClose}>
-      <Header description="Short description">
-        <Typography id="dialog1Title" style="h2">
-          They're creepy & they're kooky
+      <Header description={Genre}>
+        <Typography id="movieModalTitle" style="h2">
+          {Title}
         </Typography>
       </Header>
       <Body className="space-y-2">
+        {Poster && Poster !== "N/A" && <img alt={Title} src={Poster} />}
         <Typography lineHeight="normal" style="body2">
-          Somewhere out in space live the Herculoids! Zok, the laser-ray dragon!
-          Igoo, the giant rock ape! Tundro, the tremendous! Gloop and Gleep, the
-          formless, fearless wonders! With Zandor, their leader, and his wife,
-          Tara, and son, Dorno, they team up to protect their planet from
-          sinister invaders! All-strong! All-brave! All-heroes! They're the
-          Herculoids!
+          {Plot || "No plot available."}
         </Typography>
+        <p>Year: {Year}</p>
+        <p>Director: {Director}</p>
+        <p>Actors: {Actors}</p>
+        <p>Box Office: {BoxOffice}</p>
+        <p>Language: {Language}</p>
+        <p>Rated: {Rated}</p>
+        <p>Runtime: {Runtime}</p>
       </Body>
     </Modal>
-  </div>
-);
+  );
+};
 
 export default MovieDetailsModal;
