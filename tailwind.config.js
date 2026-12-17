@@ -2,7 +2,11 @@ module.exports = {
   purge: [],
   darkMode: false, // or 'media' or 'class'
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        'bold-blue':'#4a90e2'
+      }
+    },
   },
   variants: {
     extend: {},
