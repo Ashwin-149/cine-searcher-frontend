@@ -1,31 +1,24 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
-const MoviePoster = ({ src, alt, className = "" }) => {
-  const [hasError, setHasError] = useState(false);
+import { DEFAULT_POSTER_URL } from "./constants";
+
+const MoviePoster = ({ alt, className, src }) => {
+  const [imgSrc, setImgSrc] = useState(
+    !src || src === "N/A" ? DEFAULT_POSTER_URL : src
+  );
 
   useEffect(() => {
-    setHasError(false);
+    setImgSrc(!src || src === "N/A" ? DEFAULT_POSTER_URL : src);
   }, [src]);
 
-  const showPoster = src && src !== "N/A" && !hasError;
-
-  if (!showPoster) {
-    return (
-      <div
-        className={`flex items-center justify-center rounded-md bg-gray-100 text-sm text-gray-500 ${className}`}
-      >
-        NO poster
-      </div>
-    );
-  }
+  const handleError = () => {
+    if (imgSrc !== DEFAULT_POSTER_URL) {
+      setImgSrc(DEFAULT_POSTER_URL);
+    }
+  };
 
   return (
-    <img
-      alt={alt}
-      className={`rounded-md object-cover ${className}`}
-      src={src}
-      onError={() => setHasError(true)}
-    />
+    <img alt={alt} className={className} src={imgSrc} onError={handleError} />
   );
 };
 
