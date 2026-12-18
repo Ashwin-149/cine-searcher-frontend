@@ -5,6 +5,7 @@ import useSearchStore from "stores/useSearchStore";
 
 import MovieCard from "./MovieCard";
 import MovieDetailsModal from "./MovieDetailsModal";
+import PageLoader from "./PageLoader";
 
 const MovieList = () => {
   const [selectedMovieId, setSelectedMovieId] = useState(null);
@@ -15,7 +16,7 @@ const MovieList = () => {
   });
   console.log(Search);
 
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading) return <PageLoader />;
 
   return (
     <>

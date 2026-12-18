@@ -1,6 +1,8 @@
 import { useShowMovie } from "hooks/reactQuery/useMoviesApi";
 import { Modal, Typography, Tag } from "neetoui";
 
+import PageLoader from "./PageLoader";
+
 const { Header, Body } = Modal;
 
 const MovieDetailsModal = ({ isOpen, onClose, movieId }) => {
@@ -21,7 +23,7 @@ const MovieDetailsModal = ({ isOpen, onClose, movieId }) => {
   } = movie;
 
   if (isLoading) {
-    return <p>Loading... Please wait</p>;
+    return <PageLoader />;
   }
 
   return (
