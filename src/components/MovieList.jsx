@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useFetchMovies } from "hooks/reactQuery/useMoviesApi";
 import useSearchStore from "stores/useSearchStore";
@@ -9,11 +9,35 @@ import PageLoader from "./PageLoader";
 import SearchBar from "./SearchBar";
 import ViewHistory from "./ViewHistory";
 
+const HISTORY_STORAGE_KEY = "moviesInHistory";
+const LAST_VISITED_KEY = "lastVisitedId";
+
 const MovieList = () => {
   const [selectedMovieId, setSelectedMovieId] = useState(null);
-  const [lastVisitedId, setLastVisitedId] = useState(null);
-  const [moviesInHistory, setMoviesInHistory] = useState([]);
+  const [lastVisitedId, setLastVisitedId] = useState(() =>
+    localStorage.getItem(LAST_VISITED_KEY)
+  );
+
+  const [moviesInHistory, setMoviesInHistory] = useState(() => {
+    try {
+      const saved = localStorage.getItem(HISTORY_STORAGE_KEY);
+
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const searchKey = useSearchStore(state => state.searchKey);
+
+  useEffect(() => {
+    localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(moviesInHistory));
+  }, [moviesInHistory]);
+
+  useEffect(() => {
+    if (lastVisitedId) {
+      localStorage.setItem(LAST_VISITED_KEY, lastVisitedId);
+    }
+  }, [lastVisitedId]);
 
   const { data: { Search = [] } = {}, isLoading } = useFetchMovies({
     searchTerm: searchKey,
