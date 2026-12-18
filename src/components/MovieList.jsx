@@ -23,7 +23,7 @@ const MovieList = () => {
     setSelectedMovieId(imdbID);
     setLastVisitedId(imdbID);
     if (!moviesInHistory.some(movie => movie.imdbID === imdbID)) {
-      setMoviesInHistory(prev => [...prev, { imdbID, Title }]);
+      setMoviesInHistory(prev => [{ imdbID, Title }, ...prev]);
     }
   };
 
