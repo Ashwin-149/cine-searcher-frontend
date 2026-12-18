@@ -53,7 +53,7 @@ const MovieList = () => {
 
   return (
     <div className="flex h-screen w-full overflow-hidden">
-      <div className="flex h-full w-8/12 flex-col overflow-hidden bg-page-bg-white py-4 pr-2">
+      <div className="flex h-full w-8/12 flex-col overflow-hidden bg-very-light-grey py-4 pr-2">
         <SearchBar />
         {isLoading ? (
           <PageLoader />
