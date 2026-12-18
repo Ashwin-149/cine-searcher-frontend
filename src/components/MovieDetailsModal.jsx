@@ -1,10 +1,10 @@
 import { useShowMovie } from "hooks/reactQuery/useMoviesApi";
-import { Modal, Typography } from "neetoui";
+import { Modal, Typography, Tag } from "neetoui";
 
 const { Header, Body } = Modal;
 
 const MovieDetailsModal = ({ isOpen, onClose, movieId }) => {
-  const { data: movie = {} } = useShowMovie(movieId);
+  const { data: movie = {}, isLoading } = useShowMovie(movieId);
 
   const {
     Title,
@@ -20,25 +20,79 @@ const MovieDetailsModal = ({ isOpen, onClose, movieId }) => {
     Runtime,
   } = movie;
 
+  if (isLoading) {
+    return <p>Loading... Please wait</p>;
+  }
+
   return (
-    <Modal isOpen={isOpen} onClose={onClose}>
-      <Header description={Genre}>
+    <Modal
+      className="movie-details-modal"
+      isOpen={isOpen}
+      size="large"
+      onClose={onClose}
+    >
+      <Header
+        description={
+          Genre && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {Genre.split(", ").map(tag => (
+                <Tag key={tag} label={tag} style="secondary" type="solid" />
+              ))}
+            </div>
+          )
+        }
+      >
         <Typography id="movieModalTitle" style="h2">
           {Title}
         </Typography>
       </Header>
-      <Body className="space-y-2">
-        {Poster && Poster !== "N/A" && <img alt={Title} src={Poster} />}
-        <Typography lineHeight="normal" style="body2">
-          {Plot || "No plot available."}
-        </Typography>
-        <p>Year: {Year}</p>
-        <p>Director: {Director}</p>
-        <p>Actors: {Actors}</p>
-        <p>Box Office: {BoxOffice}</p>
-        <p>Language: {Language}</p>
-        <p>Rated: {Rated}</p>
-        <p>Runtime: {Runtime}</p>
+      <Body className="flex flex-col gap-6 sm:flex-row">
+        {Poster && Poster !== "N/A" && (
+          <img
+            alt={Title}
+            className=" mx-auto h-72 w-48 shrink-0 rounded-md object-cover sm:mx-0"
+            src={Poster}
+          />
+        )}
+        <div className="space-y-3">
+          <Typography
+            className="italic text-gray-600"
+            lineHeight="normal"
+            style="body2"
+          >
+            {Plot || "No plot available."}
+          </Typography>
+          <div className="space-y-1 text-sm">
+            <p>
+              <span className="font-semibold">Director: </span>
+              {Director}
+            </p>
+            <p>
+              <span className="font-semibold">Actors: </span>
+              {Actors}
+            </p>
+            <p>
+              <span className="font-semibold">Box Office: </span>
+              {BoxOffice}
+            </p>
+            <p>
+              <span className="font-semibold">Year: </span>
+              {Year}
+            </p>
+            <p>
+              <span className="font-semibold">Runtime: </span>
+              {Runtime}
+            </p>
+            <p>
+              <span className="font-semibold">Language: </span>
+              {Language}
+            </p>
+            <p>
+              <span className="font-semibold">Rated: </span>
+              {Rated}
+            </p>
+          </div>
+        </div>
       </Body>
     </Modal>
   );
