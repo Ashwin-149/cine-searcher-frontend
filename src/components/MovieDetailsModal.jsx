@@ -1,6 +1,7 @@
 import { useShowMovie } from "hooks/reactQuery/useMoviesApi";
 import { Modal, Typography, Tag } from "neetoui";
 
+import MoviePoster from "./MoviePoster";
 import PageLoader from "./PageLoader";
 
 const { Header, Body } = Modal;
@@ -49,13 +50,11 @@ const MovieDetailsModal = ({ isOpen, onClose, movieId }) => {
         </Typography>
       </Header>
       <Body className="flex flex-col gap-6 sm:flex-row">
-        {Poster && Poster !== "N/A" && (
-          <img
-            alt={Title}
-            className=" mx-auto h-72 w-48 shrink-0 rounded-md object-cover sm:mx-0"
-            src={Poster}
-          />
-        )}
+        <MoviePoster
+          alt={Title}
+          className="mx-auto h-72 w-48 shrink-0 sm:mx-0"
+          src={Poster}
+        />
         <div className="space-y-3">
           <Typography
             className="italic text-gray-600"
