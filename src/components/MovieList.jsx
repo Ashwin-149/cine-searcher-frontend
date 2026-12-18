@@ -20,8 +20,10 @@ const MovieList = () => {
 
   const handleViewDetails = ({ imdbID, Title }) => {
     setSelectedMovieId(imdbID);
-    setMoviesInHistory(prev => [...prev, { imdbID, Title }]);
-    console.log("History", moviesInHistory);
+
+    if (!moviesInHistory.some(movie => movie.imdbID === imdbID)) {
+      setMoviesInHistory(prev => [...prev, { imdbID, Title }]);
+    }
   };
 
   return (
