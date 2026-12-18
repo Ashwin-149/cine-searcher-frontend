@@ -10,6 +10,14 @@ const fetch = params =>
     },
   });
 
-const moviesApi = { fetch };
+const show = movieId =>
+  axios.get("/", {
+    params: {
+      apikey: apiKey,
+      i: movieId,
+    },
+  });
+
+const moviesApi = { fetch, show };
 
 export default moviesApi;

@@ -9,3 +9,10 @@ export const useFetchMovies = params =>
     queryFn: () => moviesApi.fetch(params),
     enabled: !!params.searchTerm,
   });
+
+export const useShowMovie = movieId =>
+  useQuery({
+    queryKey: [QUERY_KEYS.MOVIE, movieId],
+    queryFn: () => moviesApi.show(movieId),
+    enabled: Boolean(movieId),
+  });
