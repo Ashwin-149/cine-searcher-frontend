@@ -1,5 +1,7 @@
 import { Button, Typography } from "neetoui";
 
+import MoviePoster from "./MoviePoster";
+
 const MovieCard = ({
   Title: movieTitle,
   Type: movieType,
@@ -8,11 +10,7 @@ const MovieCard = ({
   handleViewDetails,
 }) => (
   <div className="flex w-full flex-col rounded-xl border border-gray-200 bg-white shadow-lg">
-    <img
-      alt={`${movieTitle} poster`}
-      className="mx-auto h-40 w-28 object-cover"
-      src={posterUrl}
-    />
+    <MoviePoster alt={movieTitle} className="h-64 w-full" src={posterUrl} />
     <div className="mt-2.5 flex flex-1 flex-col items-start gap-0.5 p-2">
       <Typography className="line-clamp-2 font-bold text-gray-900" style="h5">
         {movieTitle}
