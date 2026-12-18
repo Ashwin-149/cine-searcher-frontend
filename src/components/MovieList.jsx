@@ -51,7 +51,7 @@ const MovieList = () => {
           />
         )}
       </div>
-      <ViewHistory className="w-4/12 pl-2" />
+      <ViewHistory className="w-4/12 pl-2" moviesInHistory={moviesInHistory} />
     </div>
   );
 };

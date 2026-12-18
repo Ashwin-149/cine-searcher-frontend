@@ -4,12 +4,7 @@ import { Typography } from "neetoui";
 
 import HistoryItem from "./HistoryItem";
 
-const HISTORY_ITEMS = Array.from({ length: 20 }, (_, index) => ({
-  id: index,
-  title: "History item",
-}));
-
-const ViewHistory = () => {
+const ViewHistory = ({ moviesInHistory }) => {
   const [activeId, setActiveId] = useState(false);
 
   return (
@@ -22,12 +17,12 @@ const ViewHistory = () => {
         View history
       </Typography>
       <div className="no-scrollbar flex flex-1 flex-col gap-2 overflow-y-auto overscroll-contain">
-        {HISTORY_ITEMS.map(({ id, title }) => (
+        {moviesInHistory.map(({ imdbID, Title }) => (
           <HistoryItem
-            isActive={activeId === id}
-            key={id}
-            title={title}
-            onClick={() => setActiveId(id)}
+            isActive={activeId === imdbID}
+            key={imdbID}
+            title={Title}
+            onClick={() => setActiveId(imdbID)}
           />
         ))}
       </div>
