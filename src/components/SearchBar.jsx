@@ -6,8 +6,8 @@ import { Input } from "neetoui";
 import useSearchStore from "stores/useSearchStore";
 
 const SearchBar = () => {
-  const [inputValue, setInputValue] = useState("");
-  const { setSearchKey } = useSearchStore();
+  const { searchKey, setSearchKey } = useSearchStore();
+  const [inputValue, setInputValue] = useState(searchKey);
 
   const updateSearchKey = useFuncDebounce(value => {
     setSearchKey(value);
