@@ -45,11 +45,14 @@ const MovieDetailsModal = ({ isOpen, onClose, movieId }) => {
           )
         }
       >
-        <Typography id="movieModalTitle" style="h2">
+        <Typography className="font-bold" id="movieModalTitle" style="h2">
           {Title}
         </Typography>
       </Header>
-      <Body className="flex flex-col gap-6 sm:flex-row">
+      <Body
+        className="flex flex-col gap-12
+       sm:flex-row"
+      >
         <MoviePoster
           alt={Title}
           className="mx-auto h-72 w-48 shrink-0 sm:mx-0"
