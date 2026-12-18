@@ -11,6 +11,7 @@ import ViewHistory from "./ViewHistory";
 
 const MovieList = () => {
   const [selectedMovieId, setSelectedMovieId] = useState(null);
+  const [lastVisitedId, setLastVisitedId] = useState(null);
   const [moviesInHistory, setMoviesInHistory] = useState([]);
   const searchKey = useSearchStore(state => state.searchKey);
 
@@ -20,9 +21,9 @@ const MovieList = () => {
 
   const handleViewDetails = ({ imdbID, Title }) => {
     setSelectedMovieId(imdbID);
-
+    setLastVisitedId(imdbID);
     if (!moviesInHistory.some(movie => movie.imdbID === imdbID)) {
-      setMoviesInHistory(prev => [...prev, { imdbID, Title }]);
+      setMoviesInHistory(prev => [{ imdbID, Title }, ...prev]);
     }
   };
 
@@ -51,7 +52,11 @@ const MovieList = () => {
           />
         )}
       </div>
-      <ViewHistory className="w-4/12 pl-2" moviesInHistory={moviesInHistory} />
+      <ViewHistory
+        className="w-4/12 pl-2"
+        lastVisitedId={lastVisitedId}
+        moviesInHistory={moviesInHistory}
+      />
     </div>
   );
 };
