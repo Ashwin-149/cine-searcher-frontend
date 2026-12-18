@@ -8,6 +8,7 @@ module.exports = {
         'history-bg':"#E4E4F8",
         'history-active-bg':"#2f62ff",
         'history-div-bg':'#f8f9fc',
+        'page-bg-white':'#f5f5f5'
       }
     },
   },

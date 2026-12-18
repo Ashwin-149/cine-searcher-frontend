@@ -6,6 +6,8 @@ import useSearchStore from "stores/useSearchStore";
 import MovieCard from "./MovieCard";
 import MovieDetailsModal from "./MovieDetailsModal";
 import PageLoader from "./PageLoader";
+import SearchBar from "./SearchBar";
+import ViewHistory from "./ViewHistory";
 
 const MovieList = () => {
   const [selectedMovieId, setSelectedMovieId] = useState(null);
@@ -16,27 +18,33 @@ const MovieList = () => {
   });
   console.log(Search);
 
-  if (isLoading) return <PageLoader />;
-
   return (
-    <>
-      <div className="mx-12 grid grid-cols-2 gap-4 p-4 md:grid-cols-3 lg:grid-cols-4">
-        {Search.map(movie => (
-          <MovieCard
-            handleViewDetails={() => setSelectedMovieId(movie.imdbID)}
-            key={movie.imdbID}
-            {...movie}
+    <div className="flex w-full">
+      <div className="pr 2 my-5 min-h-screen w-8/12 bg-page-bg-white">
+        <SearchBar />
+        {isLoading ? (
+          <PageLoader />
+        ) : (
+          <div className="mx-12 grid grid-cols-2 gap-4 p-4 md:grid-cols-3 lg:grid-cols-4">
+            {Search.map(movie => (
+              <MovieCard
+                handleViewDetails={() => setSelectedMovieId(movie.imdbID)}
+                key={movie.imdbID}
+                {...movie}
+              />
+            ))}
+          </div>
+        )}
+        {selectedMovieId && (
+          <MovieDetailsModal
+            isOpen={Boolean(selectedMovieId)}
+            movieId={selectedMovieId}
+            onClose={() => setSelectedMovieId(null)}
           />
-        ))}
+        )}
       </div>
-      {selectedMovieId && (
-        <MovieDetailsModal
-          isOpen={Boolean(selectedMovieId)}
-          movieId={selectedMovieId}
-          onClose={() => setSelectedMovieId(null)}
-        />
-      )}
-    </>
+      <ViewHistory className="w-4/12 pl-2" />
+    </div>
   );
 };
 export default MovieList;
