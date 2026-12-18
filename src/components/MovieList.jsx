@@ -11,16 +11,22 @@ import ViewHistory from "./ViewHistory";
 
 const MovieList = () => {
   const [selectedMovieId, setSelectedMovieId] = useState(null);
+  const [moviesInHistory, setMoviesInHistory] = useState([]);
   const searchKey = useSearchStore(state => state.searchKey);
 
   const { data: { Search = [] } = {}, isLoading } = useFetchMovies({
     searchTerm: searchKey,
   });
-  console.log(Search);
+
+  const handleViewDetails = ({ imdbID, Title }) => {
+    setSelectedMovieId(imdbID);
+    setMoviesInHistory(prev => [...prev, { imdbID, Title }]);
+    console.log("History", moviesInHistory);
+  };
 
   return (
     <div className="flex w-full">
-      <div className="pr 2 my-5 min-h-screen w-8/12 bg-page-bg-white">
+      <div className="my-5 min-h-screen w-8/12 bg-page-bg-white pr-2">
         <SearchBar />
         {isLoading ? (
           <PageLoader />
@@ -28,7 +34,7 @@ const MovieList = () => {
           <div className="mx-12 grid grid-cols-2 gap-4 p-4 md:grid-cols-3 lg:grid-cols-4">
             {Search.map(movie => (
               <MovieCard
-                handleViewDetails={() => setSelectedMovieId(movie.imdbID)}
+                handleViewDetails={() => handleViewDetails(movie)}
                 key={movie.imdbID}
                 {...movie}
               />
