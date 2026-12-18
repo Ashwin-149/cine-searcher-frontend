@@ -4,7 +4,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'bold-blue':'#4a90e2'
+        'bold-blue':'#4a90e2',
+        'history-bg':"#E4E4F8",
+        'history-active-bg':"#2f62ff",
+        'history-div-bg':'#f8f9fc',
       }
     },
   },
