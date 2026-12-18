@@ -52,14 +52,14 @@ const MovieList = () => {
   };
 
   return (
-    <div className="flex w-full">
-      <div className="my-5 min-h-screen w-8/12 bg-page-bg-white pr-2">
+    <div className="flex h-screen w-full overflow-hidden">
+      <div className="flex h-full w-8/12 flex-col overflow-hidden bg-page-bg-white py-4 pr-2">
         <SearchBar />
         {isLoading ? (
           <PageLoader />
         ) : (
-          <div className="mx-12 grid grid-cols-2 gap-4 p-4 md:grid-cols-3 lg:grid-cols-4">
-            {Search.map(movie => (
+          <div className="mx-8 grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-4 overflow-hidden p-4 md:grid-cols-3 lg:grid-cols-4">
+            {Search.slice(0, 8).map(movie => (
               <MovieCard
                 handleViewDetails={() => handleViewDetails(movie)}
                 key={movie.imdbID}
@@ -77,11 +77,12 @@ const MovieList = () => {
         )}
       </div>
       <ViewHistory
-        className="w-4/12 pl-2"
+        className="h-full w-4/12 overflow-hidden pl-2"
         lastVisitedId={lastVisitedId}
         moviesInHistory={moviesInHistory}
       />
     </div>
   );
 };
+
 export default MovieList;
