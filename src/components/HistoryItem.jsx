@@ -1,21 +1,17 @@
-import classNames from "classnames";
-import { Typography, Button } from "neetoui";
+import { Typography } from "neetoui";
 
-const HistoryItem = ({ title, isActive, onClick }) => (
-  <Button
-    style="text"
-    type="button"
-    className={classNames(
-      "w-full shrink-0 justify-center rounded-lg px-4 py-1.5 transition-colors duration-150",
-      {
-        "bg-history-active-bg text-white shadow-sm": isActive,
-        "text-slate-700 bg-history-bg": !isActive,
-      }
-    )}
-    onClick={onClick}
+const HistoryItem = ({ title, isActive }) => (
+  <div
+    className={`w-full shrink-0 justify-center rounded-lg px-4 py-1.5 transition-colors duration-150 ${
+      isActive
+        ? "bg-history-active-bg text-white"
+        : "text-slate-800 bg-history-bg"
+    }`}
   >
-    <Typography style="body2">{title}</Typography>
-  </Button>
+    <Typography className="text-center" style="body2">
+      {title}
+    </Typography>
+  </div>
 );
 
 export default HistoryItem;
