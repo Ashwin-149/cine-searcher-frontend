@@ -2,6 +2,7 @@ import { OMDB_PAGE_SIZE, PAGE_SIZE } from "constants/constants";
 import { QUERY_KEYS } from "constants/query";
 
 import moviesApi from "apis/movies";
+import { Toastr } from "neetoui";
 import { useQueries, useQuery } from "react-query";
 
 export const useFetchMovies = ({ searchTerm, page = 1 }) => {
@@ -20,6 +21,16 @@ export const useFetchMovies = ({ searchTerm, page = 1 }) => {
       queryFn: () => moviesApi.fetch({ searchTerm, page: apiPage }),
       enabled: Boolean(searchTerm),
       staleTime: 1000 * 60 * 5,
+      onSuccess: data => {
+        if (data?.Response === "False" && data?.Error) {
+          Toastr.error(data.Error, { autoClose: 3000 });
+        }
+      },
+      onError: error => {
+        Toastr.error(error?.message || "Something went wrong.", {
+          autoClose: 3000,
+        });
+      },
     }))
   );
 
@@ -41,4 +52,12 @@ export const useShowMovie = movieId =>
     queryKey: [QUERY_KEYS.MOVIE, movieId],
     queryFn: () => moviesApi.show(movieId),
     enabled: Boolean(movieId),
+    onSuccess: data => {
+      if (data?.Response === "False" && data?.Error) {
+        Toastr.error(data.Error);
+      }
+    },
+    onError: error => {
+      Toastr.error(error?.message || "Something went wrong.");
+    },
   });
