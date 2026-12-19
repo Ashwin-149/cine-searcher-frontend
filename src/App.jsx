@@ -1,7 +1,13 @@
 import MovieList from "components/MovieList";
+import { ToastContainer } from "react-toastify";
 
 import "./App.css";
 
-const App = () => <MovieList />;
+const App = () => (
+  <>
+    <ToastContainer />
+    <MovieList />
+  </>
+);
 
 export default App;
