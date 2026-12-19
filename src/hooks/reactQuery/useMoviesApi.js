@@ -1,4 +1,4 @@
-import { OMDB_PAGE_SIZE, PAGE_SIZE } from "constants/constatnts";
+import { OMDB_PAGE_SIZE, PAGE_SIZE } from "constants/constants";
 import { QUERY_KEYS } from "constants/query";
 
 import moviesApi from "apis/movies";

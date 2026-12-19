@@ -1,6 +1,9 @@
+import { PAGE_SIZE } from "constants/constants";
+
 import { useEffect, useState } from "react";
 
 import { useFetchMovies } from "hooks/reactQuery/useMoviesApi";
+import { Pagination } from "neetoui";
 import useSearchStore from "stores/useSearchStore";
 
 import MovieCard from "./MovieCard";
@@ -14,6 +17,7 @@ const LAST_VISITED_KEY = "lastVisitedId";
 
 const MovieList = () => {
   const [selectedMovieId, setSelectedMovieId] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
   const [lastVisitedId, setLastVisitedId] = useState(() =>
     localStorage.getItem(LAST_VISITED_KEY)
   );
@@ -39,9 +43,15 @@ const MovieList = () => {
     }
   }, [lastVisitedId]);
 
-  const { data: { Search = [] } = {}, isLoading } = useFetchMovies({
-    searchTerm: searchKey,
-  });
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchKey]);
+
+  const { data: { Search = [], totalResults = 0 } = {}, isLoading } =
+    useFetchMovies({
+      searchTerm: searchKey,
+      page: currentPage,
+    });
 
   const handleViewDetails = ({ imdbID, Title }) => {
     setSelectedMovieId(imdbID);
@@ -59,13 +69,23 @@ const MovieList = () => {
           <PageLoader />
         ) : (
           <div className="mx-8 grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-4 overflow-hidden p-4 md:grid-cols-3 lg:grid-cols-4">
-            {Search.slice(0, 8).map(movie => (
+            {Search.map(movie => (
               <MovieCard
                 handleViewDetails={() => handleViewDetails(movie)}
                 key={movie.imdbID}
                 {...movie}
               />
             ))}
+          </div>
+        )}
+        {totalResults > PAGE_SIZE && (
+          <div className="flex shrink-0 justify-center pt-2">
+            <Pagination
+              count={totalResults}
+              navigate={page => setCurrentPage(page)}
+              pageNo={currentPage}
+              pageSize={PAGE_SIZE}
+            />
           </div>
         )}
         {selectedMovieId && (
