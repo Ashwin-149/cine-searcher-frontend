@@ -7,6 +7,7 @@ const fetch = params =>
     params: {
       apikey: apiKey,
       s: params.searchTerm,
+      page: params.page || 1,
     },
   });
 
